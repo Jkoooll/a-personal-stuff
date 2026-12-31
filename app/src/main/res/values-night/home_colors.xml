@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="home_background">#121214</color>
+    <color name="home_surface">#222225</color>
+    <color name="home_text">#F6F5F7</color>
+    <color name="home_muted">#AAA9B0</color>
+    <color name="home_accent">#FF5476</color>
+    <color name="home_drawer_header">#342127</color>
+    <color name="home_ripple">#33FF5476</color>
+</resources>
