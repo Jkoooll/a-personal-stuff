@@ -8,6 +8,7 @@ import m.co.rh.id.a_personal_stuff.app.provider.component.AppNotificationHandler
 import m.co.rh.id.a_personal_stuff.app.provider.component.AutoBackupScheduler;
 import m.co.rh.id.a_personal_stuff.app.provider.component.InventoryAlertScheduler;
 import m.co.rh.id.a_personal_stuff.app.provider.component.InventoryStatsCalculator;
+import m.co.rh.id.a_personal_stuff.app.provider.component.LinkOpener;
 import m.co.rh.id.a_personal_stuff.app.provider.component.OrphanSweep;
 import m.co.rh.id.a_personal_stuff.app.provider.component.WidgetRefreshCoordinator;
 import m.co.rh.id.a_personal_stuff.app.provider.component.WidgetUpdateScheduler;
@@ -55,6 +56,7 @@ public class AppProviderModule implements ProviderModule {
         providerRegistry.registerLazy(InventoryStatsCalculator.class, () -> new InventoryStatsCalculator(provider));
         providerRegistry.registerLazy(ExportService.class, () -> new ExportService(provider));
         providerRegistry.registerLazy(StatisticsService.class, () -> new StatisticsService(provider));
+        providerRegistry.registerLazy(LinkOpener.class, () -> new LinkOpener(provider));
         providerRegistry.registerAsync(InventoryAlertScheduler.class, () -> new InventoryAlertScheduler(provider));
         providerRegistry.registerAsync(AutoBackupScheduler.class, () -> new AutoBackupScheduler(provider));
         providerRegistry.registerAsync(OrphanSweep.class, () -> new OrphanSweep(provider));

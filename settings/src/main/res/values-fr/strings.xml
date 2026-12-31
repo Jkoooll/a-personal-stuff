@@ -12,6 +12,9 @@
     <string name="light_mode">Mode clair</string>
     <string name="dark_mode">Mode sombre</string>
     <string name="settings_use_dynamic_colors">Utiliser les couleurs du système (Material You)</string>
+    <string name="menu_open_links_in">Ouvrir les liens avec</string>
+    <string name="open_links_default_browser">Navigateur par défaut</string>
+    <string name="open_links_custom_tabs">Custom Tabs</string>
     <string name="alert_settings">Alertes</string>
     <string name="expiry_date_alerts">Alertes de date d\'expiration</string>
     <string name="low_stock_alerts">Alertes de stock faible</string>

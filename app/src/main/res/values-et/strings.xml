@@ -5,6 +5,9 @@
     <string name="donation_pitch">Toeta arendajat, paku tassist kohvi</string>
     <string name="donation_other_apps">Muud rakendused arendajalt: %s</string>
     <string name="donation_thank_you">Tänan toetuse eest</string>
+    <string name="opencode_go_gift">OpenCode Go gift</string>
+    <string name="donation_opencode_gift_pitch">Kingi OpenCode Go tellimus aadressile rh-apps@proton.me — seda kasutatakse selle ja teiste rakenduste avatud lähtekoodiga arendamiseks</string>
+    <string name="error_open_link">Linki avamine ebaõnnestus</string>
     <string name="buy_developer_a_coffee">Paku arendajale kohvi</string>
     <string name="toast_back_press_exit">Vajuta taas BACK nuppu väljumiseks</string>
     <string name="home">Kodu</string>

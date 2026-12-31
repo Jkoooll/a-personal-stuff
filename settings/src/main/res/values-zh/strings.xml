@@ -12,6 +12,9 @@
     <string name="light_mode">浅色模式</string>
     <string name="dark_mode">深色模式</string>
     <string name="settings_use_dynamic_colors">使用系统颜色（Material You）</string>
+    <string name="menu_open_links_in">打开链接方式</string>
+    <string name="open_links_default_browser">默认浏览器</string>
+    <string name="open_links_custom_tabs">Custom Tabs</string>
     <string name="alert_settings">提醒</string>
     <string name="expiry_date_alerts">到期提醒</string>
     <string name="low_stock_alerts">低库存提醒</string>

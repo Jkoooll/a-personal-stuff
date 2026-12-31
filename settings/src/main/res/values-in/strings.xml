@@ -12,6 +12,9 @@
     <string name="light_mode">Mode Terang</string>
     <string name="dark_mode">Mode Gelap</string>
     <string name="settings_use_dynamic_colors">Gunakan warna sistem (Material You)</string>
+    <string name="menu_open_links_in">Buka link dengan</string>
+    <string name="open_links_default_browser">Browser bawaan</string>
+    <string name="open_links_custom_tabs">Custom Tabs</string>
     <string name="alert_settings">Peringatan</string>
     <string name="expiry_date_alerts">Peringatan tanggal kedaluwarsa</string>
     <string name="low_stock_alerts">Peringatan stok menipis</string>

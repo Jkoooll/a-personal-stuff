@@ -12,6 +12,9 @@
     <string name="light_mode">Hele režiim</string>
     <string name="dark_mode">Tume režiim</string>
     <string name="settings_use_dynamic_colors">Kasuta süsteemi värve (Material You)</string>
+    <string name="menu_open_links_in">Linkide avamine</string>
+    <string name="open_links_default_browser">Vaikimisi brauser</string>
+    <string name="open_links_custom_tabs">Custom Tabs</string>
     <string name="alert_settings">Hoiatused</string>
     <string name="expiry_date_alerts">Aegumiskuupäeva hoiatused</string>
     <string name="low_stock_alerts">Madala laoseisu hoiatused</string>

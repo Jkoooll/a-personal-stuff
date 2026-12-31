@@ -1,22 +1,19 @@
 package m.co.rh.id.a_personal_stuff.base.util;
 
 import android.app.Activity;
-import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.ContextWrapper;
 import android.content.Intent;
+import android.content.res.Resources;
 import android.net.Uri;
+import android.util.TypedValue;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.core.content.FileProvider;
 
 import java.io.File;
 
-import m.co.rh.id.a_personal_stuff.base.BaseApplication;
-import m.co.rh.id.a_personal_stuff.base.R;
 import m.co.rh.id.a_personal_stuff.base.constants.Constants;
-import m.co.rh.id.alogger.ILogger;
 
 public class UiUtils {
     // Hosts of the Open* Facts sibling databases. Product-page links are
@@ -45,29 +42,6 @@ public class UiUtils {
         shareIntent = Intent.createChooser(shareIntent, chooserMessage);
         shareIntent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
         context.startActivity(shareIntent);
-    }
-
-    /**
-     * Opens the provided web URL in an external app (e.g. a browser).
-     * Returns true when an application handled the intent, false when
-     * none was found (which is logged as an error and shown to the user
-     * as a localized toast).
-     * The logger is resolved internally from the application's provider
-     * via the given context.
-     */
-    public static boolean openWebUrl(Context context,
-                                     String tag, String url, String errorLogMessage) {
-        ILogger logger = BaseApplication.of(context).getProvider().get(ILogger.class);
-        Intent webIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(url));
-        try {
-            context.startActivity(webIntent);
-            return true;
-        } catch (ActivityNotFoundException e) {
-            logger.e(tag, errorLogMessage, e);
-            Toast.makeText(context, context.getString(
-                    R.string.error_no_app_to_open_link), Toast.LENGTH_SHORT).show();
-            return false;
-        }
     }
 
     /**
@@ -106,6 +80,13 @@ public class UiUtils {
             context = ((ContextWrapper) context).getBaseContext();
         }
         return null;
+    }
+
+    public static int getColorFromAttribute(Context context, int attribute) {
+        Resources.Theme theme = context.getTheme();
+        TypedValue typedValue = new TypedValue();
+        theme.resolveAttribute(attribute, typedValue, true);
+        return typedValue.data;
     }
 
     private UiUtils() {

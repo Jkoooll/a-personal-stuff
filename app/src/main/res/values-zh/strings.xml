@@ -5,6 +5,9 @@
     <string name="donation_pitch">支持开发者，请杯咖啡</string>
     <string name="donation_other_apps">开发者的其他应用：%s</string>
     <string name="donation_thank_you">感谢您的支持</string>
+    <string name="opencode_go_gift">OpenCode Go gift</string>
+    <string name="donation_opencode_gift_pitch">向 rh-apps@proton.me 赠送 OpenCode Go 订阅——将用于本应用及其他应用的开源开发</string>
+    <string name="error_open_link">无法打开链接</string>
     <string name="buy_developer_a_coffee">请开发者喝杯咖啡</string>
     <string name="toast_back_press_exit">再按一次退出</string>
     <string name="home">首页</string>

@@ -12,6 +12,9 @@
     <string name="light_mode">Modus cler</string>
     <string name="dark_mode">Modus stgir</string>
     <string name="settings_use_dynamic_colors">Utilisar las colurs dal sistem (Material You)</string>
+    <string name="menu_open_links_in">Avrir las colliaziuns cun</string>
+    <string name="open_links_default_browser">Browser normal</string>
+    <string name="open_links_custom_tabs">Custom Tabs</string>
     <string name="alert_settings">Alertas</string>
     <string name="expiry_date_alerts">Alertas da data da scadenza</string>
     <string name="low_stock_alerts">Alertas da provisiun bassa</string>

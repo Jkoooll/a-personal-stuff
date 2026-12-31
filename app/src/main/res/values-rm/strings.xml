@@ -5,6 +5,9 @@
     <string name="donation_pitch">Sustegna il sviluppader, porgi ina tascha da café</string>
     <string name="donation_other_apps">Autras applicaziuns dal sviluppader: %s</string>
     <string name="donation_thank_you">Grazias per tun sustegn</string>
+    <string name="opencode_go_gift">OpenCode Go gift</string>
+    <string name="donation_opencode_gift_pitch">Regala in abunament OpenCode Go a rh-apps@proton.me — vegn duvrà per il svilup open source da questa ed autras apps</string>
+    <string name="error_open_link">Betg reussì da avrir la colliaziun</string>
     <string name="buy_developer_a_coffee">Cumprar al sviluppader in café</string>
     <string name="toast_back_press_exit">Premer anc ina giada BACK per sortier</string>
     <string name="home">Chasa</string>

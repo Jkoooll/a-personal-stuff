@@ -15,6 +15,7 @@ import m.co.rh.id.a_personal_stuff.settings.ui.component.AutoBackupMenuSV;
 import m.co.rh.id.a_personal_stuff.settings.ui.component.LicensesMenuSV;
 import m.co.rh.id.a_personal_stuff.settings.ui.component.LocationsMenuSV;
 import m.co.rh.id.a_personal_stuff.settings.ui.component.LogMenuSV;
+import m.co.rh.id.a_personal_stuff.settings.ui.component.OpenLinksInMenuSV;
 import m.co.rh.id.a_personal_stuff.settings.ui.component.SecurityMenuSV;
 import m.co.rh.id.a_personal_stuff.settings.ui.component.ThemeMenuSV;
 import m.co.rh.id.a_personal_stuff.settings.ui.component.VersionMenuSV;
@@ -36,6 +37,10 @@ public class SettingsPage extends StatefulView<Activity> implements NavOnActivit
     public SettingsPage() {
         mAppBarSV = new AppBarSV();
         mStatefulViews = new ArrayList<>();
+        // link-opening choice sits right before the appearance row, mirroring
+        // the reference app's placement (link behavior next to the theme menu)
+        OpenLinksInMenuSV openLinksInMenuSV = new OpenLinksInMenuSV();
+        mStatefulViews.add(openLinksInMenuSV);
         ThemeMenuSV themeMenuSV = new ThemeMenuSV();
         mStatefulViews.add(themeMenuSV);
         AlertSettingsMenuSV alertSettingsMenuSV = new AlertSettingsMenuSV();

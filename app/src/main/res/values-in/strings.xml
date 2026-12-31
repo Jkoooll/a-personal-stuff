@@ -5,6 +5,9 @@
     <string name="donation_pitch">Dukung pengembang, beli secangkir kopi</string>
     <string name="donation_other_apps">Aplikasi lain oleh pengembang: %s</string>
     <string name="donation_thank_you">Terima kasih atas dukungan Anda</string>
+    <string name="opencode_go_gift">OpenCode Go gift</string>
+    <string name="donation_opencode_gift_pitch">Berikan langganan OpenCode Go ke rh-apps@proton.me — akan digunakan untuk pengembangan open source aplikasi ini dan aplikasi lainnya</string>
+    <string name="error_open_link">Gagal membuka link</string>
     <string name="buy_developer_a_coffee">Beli kopi untuk pengembang</string>
     <string name="toast_back_press_exit">Tekan KEMBALI lagi untuk keluar</string>
     <string name="home">Beranda</string>

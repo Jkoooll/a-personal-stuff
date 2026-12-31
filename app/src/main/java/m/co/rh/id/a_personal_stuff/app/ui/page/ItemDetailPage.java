@@ -54,6 +54,7 @@ import m.co.rh.id.a_personal_stuff.app.provider.command.NewItemImageCmd;
 import m.co.rh.id.a_personal_stuff.app.provider.command.NewItemTagCmd;
 import m.co.rh.id.a_personal_stuff.app.provider.command.QueryItemCmd;
 import m.co.rh.id.a_personal_stuff.app.provider.command.UpdateItemCmd;
+import m.co.rh.id.a_personal_stuff.app.provider.component.LinkOpener;
 import m.co.rh.id.a_personal_stuff.app.ui.component.adapter.ItemSuggestionAdapter;
 import m.co.rh.id.a_personal_stuff.app.ui.component.adapter.SuggestionAdapter;
 import m.co.rh.id.a_personal_stuff.barcode.ui.NavBarcodeConfig;
@@ -124,6 +125,9 @@ public class ItemDetailPage extends StatefulView<Activity> implements RequireNav
     private transient NewItemTagCmd mNewItemTagCmd;
     private transient QueryItemCmd mQueryItemCmd;
     private transient ItemChangeNotifier mItemChangeNotifier;
+    // link launcher: reads the "Open links in" mode at CLICK time
+    // (transient: page fields participate in NavRoute serialization)
+    private transient LinkOpener mLinkOpener;
     private transient CompositeDisposable mCompositeDisposable;
 
     private ItemState mItemState;
@@ -187,6 +191,7 @@ public class ItemDetailPage extends StatefulView<Activity> implements RequireNav
         mNewItemTagCmd = mSvProvider.get(NewItemTagCmd.class);
         mQueryItemCmd = mSvProvider.get(QueryItemCmd.class);
         mItemChangeNotifier = mSvProvider.get(ItemChangeNotifier.class);
+        mLinkOpener = mSvProvider.get(LinkOpener.class);
         mCompositeDisposable = new CompositeDisposable();
         // id→breadcrumb map for the location row: one fetch here, refreshed
         // whenever any location changes (a rename/re-parent/delete of ANY
@@ -629,6 +634,7 @@ public class ItemDetailPage extends StatefulView<Activity> implements RequireNav
 
     @Override
     public void dispose(Activity activity) {
+        mLinkOpener = null;
         if (mSvProvider != null) {
             mSvProvider.dispose();
             mSvProvider = null;
@@ -859,8 +865,7 @@ public class ItemDetailPage extends StatefulView<Activity> implements RequireNav
         }
         String url = UiUtils.buildOpenFactsUrl(OPEN_FACTS_HOSTS[selectedIndex], barcode);
         if (url != null) {
-            UiUtils.openWebUrl(activity, TAG, url,
-                    activity.getString(m.co.rh.id.a_personal_stuff.base.R.string.error_no_app_to_open_link));
+            mLinkOpener.openLink(activity, url);
         }
     }
 

@@ -81,6 +81,7 @@ dependencies {
     implementation libs.photo.view
     implementation libs.a.poi.spreadsheet
     implementation libs.mpandroidchart
+    implementation libs.androidx.browser
 
     androidTestImplementation(testFixtures(project(":base")))
     androidTestImplementation libs.junit

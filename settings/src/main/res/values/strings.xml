@@ -12,6 +12,9 @@
     <string name="light_mode">Light Mode</string>
     <string name="dark_mode">Dark Mode</string>
     <string name="settings_use_dynamic_colors">Use system colors (Material You)</string>
+    <string name="menu_open_links_in">Open links in</string>
+    <string name="open_links_default_browser">Default browser</string>
+    <string name="open_links_custom_tabs">Custom Tabs</string>
     <string name="alert_settings">Alerts</string>
     <string name="expiry_date_alerts">Expiry date alerts</string>
     <string name="low_stock_alerts">Low stock alerts</string>

@@ -47,6 +47,7 @@ import io.reactivex.rxjava3.android.schedulers.AndroidSchedulers;
 import io.reactivex.rxjava3.schedulers.Schedulers;
 import io.reactivex.rxjava3.subjects.BehaviorSubject;
 import m.co.rh.id.a_personal_stuff.R;
+import m.co.rh.id.a_personal_stuff.app.provider.component.LinkOpener;
 import m.co.rh.id.a_personal_stuff.app.ui.page.ItemStockMovementsPage;
 import m.co.rh.id.a_personal_stuff.base.constants.Routes;
 import m.co.rh.id.a_personal_stuff.base.entity.ItemImage;
@@ -85,8 +86,6 @@ import m.co.rh.id.aprovider.Provider;
 
 public class ItemItemSV extends StatefulView<Activity> implements RequireComponent<Provider>, View.OnClickListener {
 
-    private static final String TAG = ItemItemSV.class.getName();
-
     @NavInject
     private transient INavigator mNavigator;
 
@@ -99,6 +98,8 @@ public class ItemItemSV extends StatefulView<Activity> implements RequireCompone
     private transient QueryItemPurchaseCmd mQueryItemPurchaseCmd;
     private transient QueryItemChecklistCmd mQueryItemChecklistCmd;
     private transient QueryItemLendingCmd mQueryItemLendingCmd;
+    // link launcher: reads the "Open links in" mode at CLICK time
+    private transient LinkOpener mLinkOpener;
     /**
      * The currently shown more-actions popup, if any. Kept so it can be
      * dismissed when this card's view tree detaches (BACK navigation) or when
@@ -202,6 +203,7 @@ public class ItemItemSV extends StatefulView<Activity> implements RequireCompone
         mQueryItemPurchaseCmd = mSvProvider.get(QueryItemPurchaseCmd.class);
         mQueryItemChecklistCmd = mSvProvider.get(QueryItemChecklistCmd.class);
         mQueryItemLendingCmd = mSvProvider.get(QueryItemLendingCmd.class);
+        mLinkOpener = mSvProvider.get(LinkOpener.class);
         mItemImageDisplay = BehaviorSubject.create();
         mDefaultExpiredDateColor = ContextCompat.getColor(provider.getContext(), m.co.rh.id.a_personal_stuff.base.R.color.light_green_600);
         mExpiredDateColor = BehaviorSubject.createDefault(mDefaultExpiredDateColor);
@@ -704,6 +706,7 @@ public class ItemItemSV extends StatefulView<Activity> implements RequireCompone
     public void dispose(Activity activity) {
         super.dispose(activity);
         dismissMoreActionPopup();
+        mLinkOpener = null;
         if (mSvProvider != null) {
             mSvProvider.dispose();
             mSvProvider = null;
@@ -900,7 +903,9 @@ public class ItemItemSV extends StatefulView<Activity> implements RequireCompone
         listPopupWindow.setOnItemClickListener((parent, view, position, id1) -> {
             int actionIndex = adapter.actionIndexForPosition(position);
             if (actionIndex >= 0 && actionIndex < actionIds.length) {
-                handleMoreAction(actionIds[actionIndex], context);
+                // the anchor (not the popup row) — its context resolves to the
+                // activity hosting this card
+                handleMoreAction(actionIds[actionIndex], anchor);
             }
             listPopupWindow.dismiss();
             mMoreActionPopup = null;
@@ -957,7 +962,7 @@ public class ItemItemSV extends StatefulView<Activity> implements RequireCompone
 
     private static final Object DIVIDER = new Object();
 
-    private void handleMoreAction(int id, Context context) {
+    private void handleMoreAction(int id, View view) {
         if (mSelectionMode) {
             // same guard as showMoreActionList: selection mode no-ops the
             // overflow actions
@@ -1002,11 +1007,9 @@ public class ItemItemSV extends StatefulView<Activity> implements RequireCompone
             if (itemState != null) {
                 String url = UiUtils.buildOpenFoodFactsUrl(itemState.getItemBarcode());
                 if (url != null) {
-                    // context is the anchor's context (passed from the popup's
-                    // click listener) — the same activity hosting this card
-                    UiUtils.openWebUrl(context, TAG, url,
-                            context.getString(m.co.rh.id.a_personal_stuff.base.
-                                    R.string.error_no_app_to_open_link));
+                    // openLink honors the "Open links in" preference, reads it
+                    // at click time and fails gracefully on a missing browser
+                    mLinkOpener.openLink(UiUtils.getActivity(view), url);
                 }
             }
         } else if (id == R.id.menu_item_open_obf) {
@@ -1014,11 +1017,9 @@ public class ItemItemSV extends StatefulView<Activity> implements RequireCompone
             if (itemState != null) {
                 String url = UiUtils.buildOpenFactsUrl(UiUtils.HOST_OPEN_BEAUTY_FACTS, itemState.getItemBarcode());
                 if (url != null) {
-                    // context is the anchor's context (passed from the popup's
-                    // click listener) — the same activity hosting this card
-                    UiUtils.openWebUrl(context, TAG, url,
-                            context.getString(m.co.rh.id.a_personal_stuff.base.
-                                    R.string.error_no_app_to_open_link));
+                    // openLink honors the "Open links in" preference, reads it
+                    // at click time and fails gracefully on a missing browser
+                    mLinkOpener.openLink(UiUtils.getActivity(view), url);
                 }
             }
         } else if (id == R.id.menu_item_open_products_facts) {
@@ -1026,11 +1027,9 @@ public class ItemItemSV extends StatefulView<Activity> implements RequireCompone
             if (itemState != null) {
                 String url = UiUtils.buildOpenFactsUrl(UiUtils.HOST_OPEN_PRODUCTS_FACTS, itemState.getItemBarcode());
                 if (url != null) {
-                    // context is the anchor's context (passed from the popup's
-                    // click listener) — the same activity hosting this card
-                    UiUtils.openWebUrl(context, TAG, url,
-                            context.getString(m.co.rh.id.a_personal_stuff.base.
-                                    R.string.error_no_app_to_open_link));
+                    // openLink honors the "Open links in" preference, reads it
+                    // at click time and fails gracefully on a missing browser
+                    mLinkOpener.openLink(UiUtils.getActivity(view), url);
                 }
             }
         } else if (id == R.id.menu_item_open_pet_facts) {
@@ -1038,11 +1037,9 @@ public class ItemItemSV extends StatefulView<Activity> implements RequireCompone
             if (itemState != null) {
                 String url = UiUtils.buildOpenFactsUrl(UiUtils.HOST_OPEN_PET_FOOD_FACTS, itemState.getItemBarcode());
                 if (url != null) {
-                    // context is the anchor's context (passed from the popup's
-                    // click listener) — the same activity hosting this card
-                    UiUtils.openWebUrl(context, TAG, url,
-                            context.getString(m.co.rh.id.a_personal_stuff.base.
-                                    R.string.error_no_app_to_open_link));
+                    // openLink honors the "Open links in" preference, reads it
+                    // at click time and fails gracefully on a missing browser
+                    mLinkOpener.openLink(UiUtils.getActivity(view), url);
                 }
             }
         } else if (id == R.id.menu_item_archive) {

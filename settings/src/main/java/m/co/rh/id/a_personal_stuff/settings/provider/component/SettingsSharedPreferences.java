@@ -8,6 +8,7 @@ import java.util.concurrent.ExecutorService;
 import io.reactivex.rxjava3.core.BackpressureStrategy;
 import io.reactivex.rxjava3.core.Flowable;
 import io.reactivex.rxjava3.subjects.BehaviorSubject;
+import m.co.rh.id.a_personal_stuff.base.util.OpenLinkPolicy;
 import m.co.rh.id.aprovider.Provider;
 
 public class SettingsSharedPreferences {
@@ -79,6 +80,8 @@ public class SettingsSharedPreferences {
     private String mAutoBackupLastFailureKey;
     private BehaviorSubject<Long> mShoppingListChecklistId;
     private String mShoppingListChecklistIdKey;
+    private BehaviorSubject<Integer> mOpenLinksMode;
+    private String mOpenLinksModeKey;
 
     public SettingsSharedPreferences(Provider provider) {
         mExecutorService = provider.get(ExecutorService.class);
@@ -99,6 +102,7 @@ public class SettingsSharedPreferences {
         mAutoBackupLastSuccessDateTime = BehaviorSubject.createDefault(DEFAULT_AUTO_BACKUP_LAST_SUCCESS_DATE_TIME);
         mAutoBackupLastFailure = BehaviorSubject.createDefault(DEFAULT_AUTO_BACKUP_LAST_FAILURE);
         mShoppingListChecklistId = BehaviorSubject.createDefault(DEFAULT_SHOPPING_LIST_CHECKLIST_ID);
+        mOpenLinksMode = BehaviorSubject.createDefault(OpenLinkPolicy.MODE_DEFAULT_BROWSER);
         initValue();
     }
 
@@ -201,6 +205,13 @@ public class SettingsSharedPreferences {
                 mShoppingListChecklistIdKey,
                 mShoppingListChecklistId.getValue());
         setShoppingListChecklistId(shoppingListChecklistId);
+
+        mOpenLinksModeKey = SHARED_PREFERENCES_NAME
+                + ".openLinksMode";
+        int openLinksMode = mSharedPreferences.getInt(
+                mOpenLinksModeKey,
+                mOpenLinksMode.getValue());
+        setOpenLinksMode(openLinksMode);
     }
 
     private void selectedTheme(int setting) {
@@ -484,5 +495,25 @@ public class SettingsSharedPreferences {
 
     public Flowable<Long> getShoppingListChecklistIdFlow() {
         return Flowable.fromObservable(mShoppingListChecklistId, BackpressureStrategy.BUFFER);
+    }
+
+    private void openLinksMode(int mode) {
+        mOpenLinksMode.onNext(mode);
+        mExecutorService.execute(() ->
+                mSharedPreferences.edit().putInt(mOpenLinksModeKey, mode)
+                        .commit());
+    }
+
+    public void setOpenLinksMode(int mode) {
+        openLinksMode(mode);
+    }
+
+    public int getOpenLinksMode() {
+        Integer current = mOpenLinksMode.getValue();
+        return current != null ? current : OpenLinkPolicy.MODE_DEFAULT_BROWSER;
+    }
+
+    public Flowable<Integer> getOpenLinksModeFlow() {
+        return Flowable.fromObservable(mOpenLinksMode, BackpressureStrategy.BUFFER);
     }
 }
