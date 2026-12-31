@@ -12,6 +12,9 @@ import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
+import androidx.appcompat.widget.Toolbar;
+import androidx.core.content.ContextCompat;
+import androidx.core.view.ViewCompat;
 import androidx.core.os.ConfigurationCompat;
 import androidx.drawerlayout.widget.DrawerLayout;
 
@@ -308,7 +311,15 @@ public class HomePage extends StatefulView<Activity> implements RequireComponent
         mTextDashboardRemindersSummary = rootLayout.findViewById(R.id.text_dashboard_reminders_summary);
         mTextDashboardRemindersSamples = rootLayout.findViewById(R.id.text_dashboard_reminders_samples);
         ViewGroup containerAppBar = rootLayout.findViewById(R.id.container_app_bar);
-        containerAppBar.addView(mAppBarSV.buildView(activity, container));
+        View appBar = mAppBarSV.buildView(activity, container);
+        appBar.setBackgroundColor(ContextCompat.getColor(activity, R.color.home_background));
+        ViewCompat.setElevation(appBar, 0f);
+        appBar.setStateListAnimator(null);
+        Toolbar toolbar = appBar.findViewById(m.co.rh.id.a_personal_stuff.base.R.id.toolbar);
+        toolbar.setTitleTextAppearance(activity, R.style.TextAppearance_Apersonalstuff_Home_Title);
+        toolbar.setTitleTextColor(ContextCompat.getColor(activity, R.color.home_text));
+        toolbar.setNavigationIconTint(ContextCompat.getColor(activity, R.color.home_accent));
+        containerAppBar.addView(appBar);
         // An item can cross its expiry boundary (or a reminder pass) while the
         // process is alive without a notifier event, so recompute on each attach
         mDashboardCmd.refresh();
